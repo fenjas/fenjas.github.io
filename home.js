@@ -18,28 +18,23 @@ function fit(canvas) {
   // Colours, sizes and hybrid names are the game's own (GameManager.cs).
   const COLORS = [[140, 200, 120], [120, 190, 220], [240, 210, 100], [240, 150, 90], [230, 100, 100], [190, 110, 210], [110, 120, 220], [250, 250, 250]];
   const HYBRIDS = ['Mossling', 'Leaf Beetle', 'Clover Frog', 'Fern Gecko', 'Lily Fox', 'Bramble Owl', 'Treant Stag', 'Verdant Dragon'];
-  let g, W, H, unit, balls = [], bits = [], words = [], score = 0, combo = 0, comboT = 0, plane = null, idle = 0, sprites = [];
+  let g, W, H, unit, balls = [], bits = [], words = [], score = 0, combo = 0, comboT = 0, plane = null, idle = 0;
   let look = null;
   const radius = t => (0.5 + t * 0.25) * unit / 2;
 
-  function makeSprites() {
-    sprites = COLORS.map((c, t) => {
-      const r = radius(t), s = document.createElement('canvas'), k = 2;
-      s.width = s.height = Math.ceil(r * 2 * k);
-      const q = s.getContext('2d');
-      q.scale(k, k);
-      const m = f => `rgb(${c.map(v => Math.min(255, v * f) | 0)})`;
-      const body = q.createRadialGradient(r * 0.65, r * 0.55, r * 0.1, r, r, r);
-      body.addColorStop(0, m(1.15)); body.addColorStop(0.55, m(0.92)); body.addColorStop(1, m(0.5));
-      q.fillStyle = body;
-      q.beginPath(); q.arc(r, r, r - 0.5, 0, 7); q.fill();
-      q.save(); q.translate(r * 0.6, r * 0.4); q.rotate(-0.7); q.scale(1, 0.62);
-      const gl = q.createRadialGradient(0, 0, 0, 0, 0, r * 0.42);
-      gl.addColorStop(0, 'rgba(255,255,255,.6)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
-      q.fillStyle = gl; q.beginPath(); q.arc(0, 0, r * 0.42, 0, 7); q.fill(); q.restore();
-      q.fillStyle = 'rgba(255,255,255,.85)'; q.beginPath(); q.arc(r * 0.5, r * 0.34, r * 0.09, 0, 7); q.fill();
-      return s;
-    });
+  // The painted characters from the game: creatures, plants and hybrids, eight sizes each.
+  // Slots are [x, y, size] in the 1024 x 512 sheets; the ball itself is 1/1.6 of its slot (Look.cs).
+  const SLOTS = [[480, 288, 116], [342, 288, 138], [182, 288, 160], [0, 288, 182], [774, 0, 206], [544, 0, 230], [288, 0, 256], [0, 0, 288]];
+  const sheets = ['creatures', 'plants', 'hybrids'].map(n => { const i = new Image(); i.onload = () => { if (!Site.on) draw(0); }; i.src = `art/bobbles/${n}.webp`; return i; });
+  // Where the eyes and mouth go, in ball widths from the middle.
+  function face(k, t) {
+    const f = { spread: 0.17, height: 0.08, eye: 0.27, pupil: 0.145, mouth: 0.19 };
+    if (k === 1) return f;
+    if (t === 2) { f.spread = 0.22; f.height = 0.32; f.eye = 0.29; }
+    else if (t === 4) f.mouth = 0.24;
+    else if (t === 5) { f.spread = 0.20; f.eye = 0.30; f.pupil = 0.165; f.mouth = 0; }
+    else if (t === 6) f.mouth = 0.27;
+    return f;
   }
 
   function add(x, y, tier, kind, pop) {
@@ -63,9 +58,14 @@ function fit(canvas) {
       const h = add(x, y, a.t, 2, true); h.vy = -160;
       gain((a.t + 1) * 100); say(`${HYBRIDS[a.t]}! +${(a.t + 1) * 100}`, x, y - h.r - 14, '#ffe27a');
     } else if (a.t < COLORS.length - 1) {
-      add(x, y, a.t + 1, a.k, true).vy = -110;
+      const m = add(x, y, a.t + 1, a.k, true); m.vy = -110; m.happy = true;
       gain((a.t + 1) * 10);
-    } else { burst(x, y, c, 60); gain(1000); say('Full size! +1000', x, y, '#fff'); }
+    } else {
+      for (const o of balls) if (o.t < 3 && o.k < 2) burst(o.x, o.y, COLORS[o.t], 12);
+      balls = balls.filter(o => o.t > 2 || o.k === 2);
+      for (const q of COLORS) burst(x, y, q, 14);
+      gain(5000); say('Supernova! +5,000', x, y, '#fff');
+    }
     if (combo > 1) say(`Combo x${combo}`, x, y - radius(a.t) - 44, '#ff9a3c');
   }
 
@@ -114,41 +114,40 @@ function fit(canvas) {
     if (plane.x > W + 100) plane = null;
   }
 
-  function leaf(x, y, l, w, a) {
-    g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = '#2f9e44';
-    g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-w, -l * 0.6, 0, -l); g.quadraticCurveTo(w, -l * 0.6, 0, 0); g.fill(); g.restore();
-  }
-
   function drawBall(b, dt) {
-    const r = b.r, worried = b.k > 0, dying = b.k === 2 && b.age > 1.3 ? Math.max(0.01, (1.6 - b.age) / 0.3) : 1;
-    const s = (1 + b.pop * 0.3) * dying, wob = b.sq * Math.cos((1 - b.sq) * 6.3) * 0.12;
+    const r = b.r, d = r * 2, dying = b.k === 2 && b.age > 1.3 ? Math.max(0.01, (1.6 - b.age) / 0.3) : 1;
+    const s = (1 + b.pop * 0.3) * dying, wob = b.sq * Math.cos((1 - b.sq) * 6.3) * 0.12, f = face(b.k, b.t), q = SLOTS[b.t], cell = d * 1.6;
     g.save(); g.translate(b.x, b.y); g.scale(s * (1 + wob), s * (1 - wob));
-    if (b.k === 2) { g.fillStyle = '#ffd94d'; g.beginPath(); g.arc(0, 0, r * 1.2, 0, 7); g.fill(); }
-    g.drawImage(sprites[b.t], -r, -r, r * 2, r * 2);
-    if (worried) { leaf(-r * 0.05, -r * 0.8, r * 0.75, r * 0.32, -0.55); leaf(r * 0.08, -r * 0.8, r * 0.65, r * 0.28, 0.6); }
+    g.drawImage(sheets[b.k], q[0], q[1], q[2], q[2], -cell / 2, -cell / 2, cell, cell);
 
     let tx = 0, ty = 0.03;
-    if (look) { const dx = look.x - b.x, dy = look.y - b.y, d = Math.hypot(dx, dy) || 1; tx = dx / d; ty = dy / d; }
+    if (look) { const dx = look.x - b.x, dy = look.y - b.y, l = Math.hypot(dx, dy) || 1; tx = dx / l; ty = dy / l; }
     b.ex += (tx - b.vx * 0.001 - b.ex) * Math.min(1, dt * 9); b.ey += (ty - b.vy * 0.0008 - b.ey) * Math.min(1, dt * 9);
     b.blink -= dt; if (b.blink < -0.13) b.blink = rand(2, 7);
-    const er = r * (worried ? 0.31 : 0.26), pr = r * (worried ? 0.12 : 0.13), ey = -r * 0.14;
+    const er = f.eye * r, pr = f.pupil * r, ey = -f.height * d;
     for (const side of [-1, 1]) {
-      const x = side * r * 0.35;
-      g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, ey, er, b.blink < 0 ? er * 0.12 : er, 0, 0, 7); g.fill();
+      const x = side * f.spread * d;
+      g.fillStyle = '#fff'; g.strokeStyle = 'rgba(40,30,70,.55)'; g.lineWidth = Math.max(1, r * 0.03);
+      g.beginPath(); g.ellipse(x, ey, er, b.blink < 0 ? er * 0.12 : er, 0, 0, 7); g.fill(); g.stroke();
       if (b.blink >= 0) {
-        const m = er - pr - 0.5, l = Math.max(1, Math.hypot(b.ex, b.ey));
-        g.fillStyle = '#14141e'; g.beginPath(); g.arc(x + b.ex / l * m * 0.8, ey + b.ey / l * m * 0.8, pr, 0, 7); g.fill();
+        const m = er - pr - 1, l = Math.max(1, Math.hypot(b.ex, b.ey)), px = x + b.ex / l * m * 0.8, py = ey + b.ey / l * m * 0.8;
+        g.fillStyle = '#14141e'; g.beginPath(); g.arc(px, py, pr, 0, 7); g.fill();
+        g.fillStyle = '#fff'; g.beginPath(); g.arc(px - pr * 0.3, py - pr * 0.35, pr * 0.28, 0, 7); g.fill();
       }
-      if (worried) { g.save(); g.translate(x, ey - er * 1.25); g.rotate(side * 0.35); g.fillStyle = '#14141e'; g.fillRect(-r * 0.17, -r * 0.03, r * 0.34, r * 0.06); g.restore(); }
     }
-    g.strokeStyle = '#14141e'; g.lineWidth = Math.max(1.5, r * 0.06); g.lineCap = 'round'; g.beginPath();
-    if (worried) { g.moveTo(-r * 0.18, r * 0.44); g.quadraticCurveTo(0, r * 0.28, r * 0.18, r * 0.44); } else { g.moveTo(-r * 0.18, r * 0.34); g.lineTo(r * 0.18, r * 0.34); }
-    g.stroke(); g.restore();
+    if (f.mouth) {
+      const my = f.mouth * d, mw = r * 0.17, grin = b.k === 2 || (b.happy && b.age < 0.9);
+      g.strokeStyle = g.fillStyle = '#3a1830'; g.lineWidth = Math.max(1.5, r * 0.055); g.lineCap = 'round'; g.beginPath();
+      if (b.vy > 420) { g.ellipse(0, my, mw * 0.55, mw * 0.7, 0, 0, 7); g.fill(); }
+      else if (grin) { g.arc(0, my - mw * 0.4, mw, 0, Math.PI); g.closePath(); g.fill(); }
+      else { g.arc(0, my - mw * 0.7, mw, 0.25 * Math.PI, 0.75 * Math.PI); g.stroke(); }
+    }
+    g.restore();
   }
 
   function draw(dt) {
     g.clearRect(0, 0, W, H);
-    for (const b of balls) drawBall(b, dt);
+    for (const b of [...balls].sort((p, q) => q.t - p.t)) drawBall(b, dt);   // small ones in front
     for (const p of bits) {
       p.life -= dt * 1.7; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt;
       g.globalAlpha = Math.max(0, p.life); g.fillStyle = `rgb(${p.c})`; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill();
@@ -174,7 +173,6 @@ function fit(canvas) {
     const was = W;
     ({ g, w: W, h: H } = fit(canvas));
     unit = Math.max(62, Math.min(92, W * 0.085));
-    makeSprites();
     if (was) { for (const b of balls) { b.r = radius(b.t); b.x *= W / was; } } else {
       const start = [5, 2, 4, 0, 3, 6, 1, 4, 2, 5, 3, 0, 1, 4, 2, 6, 0, 3, 1, 5];
       const n = Math.min(start.length, Math.max(11, Math.round(W / 68)));
