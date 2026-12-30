@@ -8,31 +8,37 @@
   <meta property="og:title" content="Dronix: Neon Swarm Shooter">
   <meta property="og:description" content="Shift colours, absorb enemy fire and blast neon drone swarms.">
   <meta property="og:image" content="https://schizotroll.games/images/dronix/01.jpg">
-  <link rel="stylesheet" href="../style.css">
-  <style>:root { --hero-bg: radial-gradient(circle at 15% 20%, rgba(0,229,255,.35), transparent 40%), radial-gradient(circle at 85% 30%, rgba(255,43,214,.35), transparent 42%), linear-gradient(160deg, #2a0d55, #120726 60%, #05020f); }</style>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=7">
 </head>
-<body>
-<header class="hero">
+<body class="g g-dronix">
+<header class="page">
   <a class="back" href="../">← All games</a>
-  <img class="app-icon" src="../dronix-icon.png" alt="Dronix app icon">
-  <h1>Dronix</h1>
-  <p>Shift colours, absorb enemy fire and blast neon drone swarms in a one-thumb arcade shooter. Chain combos up to x8, unleash Overdrive and take down guardian bosses.</p>
-  <ul class="tags"><li>Arcade</li><li>Shooter</li><li>30 levels + Endless</li><li>Plays offline</li></ul>
-  <div class="links">
-    <a class="play" href="https://play.google.com/store/apps/details?id=com.schizogames.dronix">Get it on Google Play</a>
-    <a class="policy" href="../privacy/dronix/">Privacy policy</a>
+  <button class="motion" type="button">Pause motion</button>
+  <div class="wrap">
+    <div>
+      <img class="app-icon" src="../dronix-icon.png" alt="Dronix app icon">
+      <h1>Dronix</h1>
+      <p>Shift colours, absorb enemy fire and blast neon drone swarms in a one-thumb arcade shooter. Chain combos up to x8, unleash Overdrive and take down guardian bosses.</p>
+      <ul class="tags"><li>Arcade</li><li>Shooter</li><li>30 levels + Endless</li><li>Plays offline</li></ul>
+      <div class="links">
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.schizogames.dronix">Get it on Google Play</a>
+        <a class="more" href="../privacy/dronix/">Privacy policy</a>
+      </div>
+    </div>
+    <video class="clip tall" data-loop muted loop playsinline preload="none" poster="../video/dronix.jpg" src="../video/dronix.mp4" aria-hidden="true"></video>
   </div>
 </header>
 
 <main>
-  <section class="section">
+  <section class="section media">
     <div class="video">
       <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLFZfbw95f7P4" title="Dronix videos" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
         allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section media">
     <h2>Screenshots</h2>
     <div class="shots" aria-label="Dronix screenshots">
       <img src="../images/dronix/01.jpg" alt="Shift, absorb, blast" loading="lazy">
@@ -73,11 +79,21 @@
     <h2>Ads</h2>
     <p>Dronix is free to play. It shows a banner on the menus and occasional ads between levels, never during play. You can choose to watch an ad to continue after defeat or double a level's score.</p>
   </section>
+
+  <section class="others">
+    <h2>More from SchizoTroll Games</h2>
+    <div>
+      <a href="../bobbles/"><img src="../bobbles-icon.png" alt="" loading="lazy">Bobbles</a>
+      <a href="../doxie-larry/"><img src="../doxielarry-icon.png?v=2" alt="" loading="lazy">Doxie Larry</a>
+      <a href="../larry-lee/"><img src="../larry-lee-icon.png" alt="" loading="lazy">Larry Lee</a>
+    </div>
+  </section>
 </main>
 
 <footer>
   <p><a href="../">← All games</a> · Questions or feedback: <a href="mailto:schizogamessupport@gmail.com">schizogamessupport@gmail.com</a></p>
   <p>&copy; 2026 SchizoTroll Games. Google Play is a trademark of Google LLC.</p>
 </footer>
+<script src="../site.js?v=7"></script>
 </body>
 </html>

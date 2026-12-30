@@ -4,63 +4,141 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SchizoTroll Games</title>
-  <meta name="description" content="SchizoTroll Games makes small, colourful mobile games for Android: Bobbles, Dronix and The Adventures Of Doxie Larry.">
+  <meta name="description" content="SchizoTroll Games makes small, colourful mobile games for Android: Bobbles, Dronix, The Adventures Of Doxie Larry and Larry Lee.">
+  <meta name="theme-color" content="#24105a">
   <meta property="og:title" content="SchizoTroll Games">
-  <meta property="og:description" content="Small, colourful games for Android, made in Malta.">
+  <meta property="og:description" content="Small, colourful games for Android.">
   <meta property="og:image" content="https://schizotroll.games/images/bobbles/01.jpg">
   <!-- Site root. app-ads.txt sits next to this file; keep it there. Each game has its own page in /<game>/. -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/LilitaOne.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="home.css?v=7">
 </head>
-<body>
+<body class="home">
 <header class="hero">
+  <canvas id="jar" aria-hidden="true"></canvas>
+  <button class="motion" type="button">Pause motion</button>
   <h1>SchizoTroll Games</h1>
-  <p>Small, colourful games for Android, made in Malta.</p>
-  <nav class="social" aria-label="Follow SchizoTroll Games">
-    <a href="https://www.youtube.com/channel/UCS2I2NZAC10F2k9D2aOk0jg">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.4 3.1-5.4 3.1Z"/></svg>
-      YouTube</a>
-    <a href="https://www.tiktok.com/@schizotrollgames">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4V2Z"/></svg>
-      TikTok</a>
+  <p class="tagline">Small, colourful games for Android.</p>
+  <nav class="jump" aria-label="Our games">
+    <a href="#bobbles"><img src="bobbles-icon.png" alt="" width="84" height="84">Bobbles</a>
+    <a href="#dronix"><img src="dronix-icon.png" alt="" width="84" height="84">Dronix</a>
+    <a href="#doxie-larry"><img src="doxielarry-icon.png?v=2" alt="" width="84" height="84">Doxie Larry</a>
+    <a href="#larry-lee"><img src="larry-lee-icon.png" alt="" width="84" height="84">Larry Lee</a>
   </nav>
+  <p class="toybar"><button id="drop" type="button">Drop a Bobble</button> <span>Score <b id="bobble-score">0</b></span></p>
 </header>
 
 <main>
-  <section class="cards" aria-label="Our games">
-    <a class="card" href="bobbles/">
-      <img src="bobbles-icon.png" alt="">
-      <h2>Bobbles</h2>
-      <span class="badge live">On Google Play</span>
-      <p>Drop, merge and match googly-eyed Bobbles in a bouncy physics puzzle.</p>
-      <span class="more">See the game →</span>
-    </a>
-    <a class="card" href="dronix/">
-      <img src="dronix-icon.png" alt="">
-      <h2>Dronix</h2>
-      <span class="badge live">On Google Play</span>
-      <p>Shift colours, absorb enemy fire and blast neon drone swarms.</p>
-      <span class="more">See the game →</span>
-    </a>
-    <a class="card" href="doxie-larry/">
-      <img src="doxielarry-icon.png?v=2" alt="">
-      <h2>The Adventures Of Doxie Larry</h2>
-      <span class="badge live">On Google Play</span>
-      <p>Stretch, jump and parachute a sausage dog through 100 cheerful levels.</p>
-      <span class="more">See the game →</span>
-    </a>
-    <a class="card" href="larry-lee/">
-      <img src="larry-lee-icon.png" alt="">
-      <h2>Larry Lee</h2>
-      <span class="badge live">On Google Play</span>
-      <p>Punch, kick and flip a kung-fu dog through 50 levels of temples, traps and storms.</p>
-      <span class="more">See the game →</span>
-    </a>
+  <section class="world bobbles" id="bobbles" aria-labelledby="h-bobbles">
+    <div class="wrap">
+      <div class="copy">
+        <h2 id="h-bobbles">Bobbles</h2>
+        <span class="badge">On Google Play</span>
+        <p>Drop, merge and match googly-eyed Bobbles in a bouncy physics puzzle.</p>
+        <p class="note">You've just been playing with them up there. The real game puts them in a jar and adds missions, changing scenery and a best score to beat.</p>
+        <div class="links">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.schizogames.bobbles">Get it on Google Play</a>
+          <a class="more" href="bobbles/">See the game</a>
+        </div>
+      </div>
+      <a class="phone" href="bobbles/" tabindex="-1" aria-hidden="true"><video data-loop muted loop playsinline preload="none" poster="video/bobbles.jpg" src="video/bobbles.mp4" width="360" height="784"></video></a>
+    </div>
+  </section>
+
+  <section class="world dronix" id="dronix" aria-labelledby="h-dronix">
+    <div class="wrap flip">
+      <div class="copy">
+        <h2 id="h-dronix">Dronix</h2>
+        <span class="badge">On Google Play</span>
+        <p>Shift colours, absorb enemy fire and blast neon drone swarms.</p>
+        <div class="links">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.schizogames.dronix">Get it on Google Play</a>
+          <a class="more" href="dronix/">See the game</a>
+        </div>
+      </div>
+      <a class="phone" href="dronix/" tabindex="-1" aria-hidden="true"><video data-loop muted loop playsinline preload="none" poster="video/dronix.jpg" src="video/dronix.mp4" width="360" height="784"></video></a>
+    </div>
+    <div class="stage">
+      <canvas id="swarm" aria-hidden="true"></canvas>
+      <p class="toybar"><button id="shift" type="button">Shift colour</button> <span id="chain">Match the drones’ colour</span></p>
+    </div>
+  </section>
+
+  <section class="world doxie" id="doxie-larry" aria-labelledby="h-doxie">
+    <div class="layer far" data-drift="0.03"></div><div class="layer mid" data-drift="0.07"></div><div class="layer near" data-drift="0.14"></div>
+    <div class="wrap">
+      <div class="copy">
+        <h2 id="h-doxie"><small>The Adventures Of</small> Doxie Larry</h2>
+        <span class="badge">On Google Play</span>
+        <p>Stretch, jump and parachute a sausage dog through 100 cheerful levels.</p>
+        <div class="links">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.schizotrollgames.doxielarry">Get it on Google Play</a>
+          <a class="more" href="doxie-larry/">See the game</a>
+        </div>
+      </div>
+      <a class="screen" href="doxie-larry/" tabindex="-1" aria-hidden="true"><video data-loop muted loop playsinline preload="none" poster="video/doxie-larry.jpg" src="video/doxie-larry.mp4" width="800" height="450"></video></a>
+    </div>
+    <div class="stage" id="garden">
+      <div class="pond"></div><div class="bank left"></div><div class="bank right"></div>
+      <img id="carrot" src="art/larry/carrot.webp" alt="" width="170" height="110">
+      <div id="dog" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M23 18Q14 17 6 4" fill="none" stroke="#2a2629" stroke-width="5.6" stroke-linecap="round"/><path d="M23 18Q14 17 6 4" fill="none" stroke="#4a4d57" stroke-width="3.6" stroke-linecap="round"/></svg>
+        <img class="leg hind far-leg" src="art/larry/larry_haunch.webp" alt=""><img class="leg front far-leg" src="art/larry/larry_leg.webp" alt="">
+        <div class="body"></div>
+        <img class="leg hind" src="art/larry/larry_haunch.webp" alt=""><img class="leg front" src="art/larry/larry_leg.webp" alt="">
+        <i class="collar"></i><img class="tag" src="art/larry/larry_tag.webp" alt="">
+        <img id="dog-head" src="art/larry/larry_head.webp" alt=""><img class="ear" src="art/larry/larry_ear.webp" alt="">
+      </div>
+      <p class="toybar"><button id="stretch" type="button">Stretch Larry</button> <span id="treats">Reach the carrot</span></p>
+    </div>
+  </section>
+
+  <section class="world lee" id="larry-lee" aria-labelledby="h-lee">
+    <div class="layer far" data-drift="0.03"></div><div class="layer mid" data-drift="0.07"></div><div class="layer near" data-drift="0.14"></div>
+    <div class="wrap flip">
+      <div class="copy">
+        <h2 id="h-lee">Larry Lee</h2>
+        <span class="badge">On Google Play</span>
+        <p>Punch, kick and flip a kung-fu dog through 50 levels of temples, traps and storms.</p>
+        <div class="links">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.schizotrollgames.larrylee">Get it on Google Play</a>
+          <a class="more" href="larry-lee/">See the game</a>
+        </div>
+      </div>
+      <a class="screen" href="larry-lee/" tabindex="-1" aria-hidden="true"><video data-loop muted loop playsinline preload="none" poster="video/larry-lee.jpg" src="video/larry-lee.mp4" width="800" height="450"></video></a>
+    </div>
+    <div class="stage" id="temple">
+      <div class="ground"></div>
+      <div id="lee" aria-hidden="true"><img class="a" src="art/lee/guard.webp" alt=""><img class="b" src="art/lee/kick.webp" alt=""></div>
+      <div id="ninja" aria-hidden="true"><img class="a" src="art/lee/ninja.webp" alt=""><img class="b" src="art/lee/ninja-hit.webp" alt=""></div>
+      <svg id="boom" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-48 11-22 34-34 27-9 48 4 25 14 30 40 6 27-12 47-16 22-42 27-28 5-48-11-22-16-24-42-6-24Z" fill="#ffe26e" stroke="#1e0c12" stroke-width="4" stroke-linejoin="round"/><path d="M0-22 6-9 19-12 12 2 19 14 3 12-8 22-9 8-22 3-10-6-10-19Z" fill="#fffdf0"/></svg>
+      <p class="toybar"><button id="kick" type="button">Kick!</button> <span id="kicks">Send that ninja flying</span></p>
+    </div>
   </section>
 </main>
 
-<footer>
-  <p>Questions or feedback: <a href="mailto:schizogamessupport@gmail.com">schizogamessupport@gmail.com</a></p>
-  <p>&copy; 2026 SchizoTroll Games. Google Play is a trademark of Google LLC.</p>
+<footer class="foot">
+  <div class="wrap">
+    <h2>See more of them</h2>
+    <nav class="social" aria-label="Follow SchizoTroll Games">
+      <a href="https://www.youtube.com/channel/UCS2I2NZAC10F2k9D2aOk0jg">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.4 3.1-5.4 3.1Z"/></svg>
+        YouTube</a>
+      <a href="https://www.tiktok.com/@schizotrollgames">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4V2Z"/></svg>
+        TikTok</a>
+      <a href="https://www.instagram.com/schizotrollgames/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 1h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6Zm0 2.2A3.8 3.8 0 0 0 3.2 7v10A3.800 3.800 0 0 0 7 20.800h10a3.800 3.800 0 0 0 3.800-3.800V7A3.800 3.800 0 0 0 17 3.200H7Zm5 3.100a5.700 5.700 0 1 1 0 11.400 5.700 5.700 0 0 1 0-11.400Zm0 2.200a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7Zm6-3.900a1.400 1.400 0 1 1 0 2.800 1.400 1.400 0 0 1 0-2.800Z"/></svg>
+        Instagram</a>
+    </nav>
+    <p>Questions or feedback: <a href="mailto:schizogamessupport@gmail.com">schizogamessupport@gmail.com</a></p>
+    <p>Privacy policies: <a href="privacy/bobbles/">Bobbles</a>, <a href="privacy/dronix/">Dronix</a>, <a href="privacy/doxie-larry/">Doxie Larry</a>, <a href="privacy/larry-lee/">Larry Lee</a></p>
+    <p>&copy; 2026 SchizoTroll Games. Google Play is a trademark of Google LLC.</p>
+  </div>
 </footer>
+<script src="site.js?v=7"></script>
+<script src="home.js?v=7"></script>
 </body>
 </html>

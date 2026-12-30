@@ -8,31 +8,37 @@
   <meta property="og:title" content="Bobbles: Merge &amp; Drop Puzzle">
   <meta property="og:description" content="Drop, bounce and merge googly-eyed Bobbles. Free on Google Play.">
   <meta property="og:image" content="https://schizotroll.games/images/bobbles/01.jpg">
-  <link rel="stylesheet" href="../style.css">
-  <style>:root { --hero-bg: radial-gradient(circle at 20% 20%, rgba(255,255,255,.25), transparent 40%), linear-gradient(160deg, #7b3fe4, #3a1a8c 60%, #1a0b45); }</style>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=7">
 </head>
-<body>
-<header class="hero">
+<body class="g g-bobbles">
+<header class="page">
   <a class="back" href="../">← All games</a>
-  <img class="app-icon" src="../bobbles-icon.png" alt="Bobbles app icon">
-  <h1>Bobbles</h1>
-  <p>Drop, bounce and merge googly-eyed Bobbles in a squishy physics puzzle. Summon rare hybrids, chain combos and launch paper planes when the jar fills up.</p>
-  <ul class="tags"><li>Puzzle</li><li>Merge</li><li>Physics</li><li>Plays offline</li></ul>
-  <div class="links">
-    <a class="play" href="https://play.google.com/store/apps/details?id=com.schizogames.bobbles">Get it on Google Play</a>
-    <a class="policy" href="../privacy/bobbles/">Privacy policy</a>
+  <button class="motion" type="button">Pause motion</button>
+  <div class="wrap">
+    <div>
+      <img class="app-icon" src="../bobbles-icon.png" alt="Bobbles app icon">
+      <h1>Bobbles</h1>
+      <p>Drop, bounce and merge googly-eyed Bobbles in a squishy physics puzzle. Summon rare hybrids, chain combos and launch paper planes when the jar fills up.</p>
+      <ul class="tags"><li>Puzzle</li><li>Merge</li><li>Physics</li><li>Plays offline</li></ul>
+      <div class="links">
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.schizogames.bobbles">Get it on Google Play</a>
+        <a class="more" href="../privacy/bobbles/">Privacy policy</a>
+      </div>
+    </div>
+    <video class="clip tall" data-loop muted loop playsinline preload="none" poster="../video/bobbles.jpg" src="../video/bobbles.mp4" aria-hidden="true"></video>
   </div>
 </header>
 
 <main>
-  <section class="section">
+  <section class="section media">
     <div class="video">
       <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLAaZkEeCoR0A" title="Bobbles videos" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
         allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section media">
     <h2>Screenshots</h2>
     <div class="shots" aria-label="Bobbles screenshots">
       <img src="../images/bobbles/01.jpg" alt="Drop, bounce and merge Bobbles" loading="lazy">
@@ -73,11 +79,21 @@
     <h2>Ads and purchases</h2>
     <p>Bobbles is free to play. It shows ads between some runs, and you can watch an optional ad for a second chance. A one-time purchase removes the between-run ads for good.</p>
   </section>
+
+  <section class="others">
+    <h2>More from SchizoTroll Games</h2>
+    <div>
+      <a href="../dronix/"><img src="../dronix-icon.png" alt="" loading="lazy">Dronix</a>
+      <a href="../doxie-larry/"><img src="../doxielarry-icon.png?v=2" alt="" loading="lazy">Doxie Larry</a>
+      <a href="../larry-lee/"><img src="../larry-lee-icon.png" alt="" loading="lazy">Larry Lee</a>
+    </div>
+  </section>
 </main>
 
 <footer>
   <p><a href="../">← All games</a> · Questions or feedback: <a href="mailto:schizogamessupport@gmail.com">schizogamessupport@gmail.com</a></p>
   <p>&copy; 2026 SchizoTroll Games. Google Play is a trademark of Google LLC.</p>
 </footer>
+<script src="../site.js?v=7"></script>
 </body>
 </html>
